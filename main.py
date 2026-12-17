@@ -36,6 +36,14 @@ Draft pool (each with the note that killed or kept it):
       sacking a feared appliance, and the 3 a.m. yowl reframed as a work
       schedule. "Acting manager" gives the cat its self-importance, and
       "my loudest work" lands the joke without spelling out the screaming.
+
+Revision pass: re-read draft 5 against the gate and the brief. It is the
+only draft that is unmistakably an auto-reply (it opens "Auto-reply:" and
+covers for the absent human), and each clause is a policy a cat would
+actually enact, so the line stays verbatim. What the revision adds is a
+guard: the length check below fails loudly in local testing if a future
+edit ever pushes the line outside the 1-200 character gate, instead of
+letting the scorer be the first to notice.
 """
 
 import os
@@ -47,6 +55,9 @@ ENTRY = (
     "I've approved an extra breakfast, fired the vacuum, and scheduled "
     "all replies for 3 a.m., when I do my loudest work."
 )
+
+
+assert 1 <= len(ENTRY) <= 200, "entry line outside the 1-200 character gate"
 
 
 def main() -> None:
